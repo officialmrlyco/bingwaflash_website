@@ -8,7 +8,7 @@ test('version.json identifies the verified v45 installer and integrity metadata'
 
   assert.equal(version.versionCode, 45);
   assert.equal(version.versionName, '1.4.5');
-  assert.equal(version.apkUrl, 'https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v45/BingwaFlash_v1.4.5.apk?build=a39cbd904e925550');
-  assert.equal(version.apkSha256, 'a39cbd904e9255508437a38d8b232ea381863a56be87711005df1790f2e2609f');
+  assert.equal(version.apkUrl, 'https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v45/BingwaFlash_v1.4.5.apk?build=9806fb03c20ab992');
+  assert.equal(version.apkSha256, '9806fb03c20ab992d307b423cf6c72ec00439fa761d2ab31e90513395ec599de');
   assert.equal(version.apkSizeBytes, 18381878);
 });

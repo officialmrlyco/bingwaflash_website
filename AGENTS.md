@@ -312,7 +312,7 @@ Read the parent workspace AGENTS.md first. This repository is the public source 
 
 ## Release v1.4.5 metadata (2026-11-29)
 
-- Keep `version.json` aligned to the verified v45 asset: `18,381,878` bytes (`17.5 MB`), SHA-256 `a39cbd904e9255508437a38d8b232ea381863a56be87711005df1790f2e2609f`, and URL query `?build=a39cbd904e925550` for cache refresh.
+- Keep `version.json` aligned to the verified v45 asset: `18,381,878` bytes (`17.5 MB`), SHA-256 `9806fb03c20ab992d307b423cf6c72ec00439fa761d2ab31e90513395ec599de`, and URL query `?build=9806fb03c20ab992` for cache refresh.
 - Set `versionCode` `45`, `versionName` `1.4.5`.
 - `tests/release-metadata.test.mjs` verifies the JSON shape and exact v45 metadata.
 - Homepage `#latest-update` highlights Offer Mixer & named bundles, native Manage Portal device plans, redesigned USSD Mapping & direct recovery/Stop drain, expanded Marketer limits, Custom Offer Triggers, Masking Auto Reply, Reversal Settings, and app-wide popup/drawer/save-bar polish.
