@@ -309,3 +309,10 @@ Read the parent workspace AGENTS.md first. This repository is the public source 
 
 - `privacy.html` and `terms.html` are the canonical public legal sources. The November update describes actual data paths across Android, Portal, SiteLink and Bridge, customer messaging, paid access and account-deletion requests. Keep the no-sale statement, permission and provider distinctions, stable section anchors, and scrollable navigation. Checkout links to the Privacy Policy as a notice. Client registration and removal share the footer links.
 - The website suite passed with 43 tests. Browser checks covered both legal pages at 320, 390, 900 and 1440 pixels, jump links, theme switching, account-deletion link and SiteLink notices. Keep the two legal pages and small notice changes scoped away from unrelated SiteLink work. Production publication is separate.
+
+## Release v1.4.5 metadata (2026-11-29)
+
+- Keep `version.json` aligned to the verified v45 asset: `18,381,878` bytes (`17.5 MB`), SHA-256 `a39cbd904e9255508437a38d8b232ea381863a56be87711005df1790f2e2609f`, and URL query `?build=a39cbd904e925550` for cache refresh.
+- Set `versionCode` `45`, `versionName` `1.4.5`.
+- `tests/release-metadata.test.mjs` verifies the JSON shape and exact v45 metadata.
+- Homepage `#latest-update` highlights Offer Mixer & named bundles, native Manage Portal device plans, redesigned USSD Mapping & direct recovery/Stop drain, expanded Marketer limits, Custom Offer Triggers, Masking Auto Reply, Reversal Settings, and app-wide popup/drawer/save-bar polish.

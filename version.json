@@ -1,8 +1,8 @@
 {
-  "versionCode": 44,
-  "versionName": "1.4.4",
-  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v44/BingwaFlash_v1.4.4.apk?build=803ed539574c9dc7",
-  "apkSha256": "803ed539574c9dc71c8c7eaa02489f45430f96df0b511df4958f16dcc1be19ec",
-  "apkSizeBytes": 18168806,
-  "notes": "Automated SMS Marketer with 13 targeted strategies and thousands of message variations, Shop Loyalty Streaks and Referrals, Safaricom purchase error Agent Alerts, interactive Help Guides across key screens, and dual-SIM / eSIM fixes."
+  "versionCode": 45,
+  "versionName": "1.4.5",
+  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v45/BingwaFlash_v1.4.5.apk?build=a39cbd904e925550",
+  "apkSha256": "a39cbd904e9255508437a38d8b232ea381863a56be87711005df1790f2e2609f",
+  "apkSizeBytes": 18381878,
+  "notes": "Offer Mixer with named bundle plans, native Manage Portal total-device plans and access controls, redesigned USSD Mapping with Skip/Restore controls, direct recovery actions and graceful Stop draining, expanded Marketer limits, Custom Offer SMS Triggers, Masking Auto Reply, per-client bot bans, Reversal Settings screen, and app-wide popup/drawer/save-bar polish."
 }
