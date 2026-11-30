@@ -1,8 +1,8 @@
 {
   "versionCode": 45,
   "versionName": "1.4.5",
-  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v45/BingwaFlash_v1.4.5.apk?build=9806fb03c20ab992",
-  "apkSha256": "9806fb03c20ab992d307b423cf6c72ec00439fa761d2ab31e90513395ec599de",
+  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v45/BingwaFlash_v1.4.5.apk?build=f5a0ce35d42cc2e3",
+  "apkSha256": "f5a0ce35d42cc2e38e68603f64423bf80a0096bf7db566faaf5366f3c9f76978",
   "apkSizeBytes": 18381878,
   "notes": "Offer Mixer with named bundle plans, native Manage Portal total-device plans and access controls, redesigned USSD Mapping with Skip/Restore controls, direct recovery actions and graceful Stop draining, expanded Marketer limits, Custom Offer SMS Triggers, Masking Auto Reply, per-client bot bans, Reversal Settings screen, and app-wide popup/drawer/save-bar polish."
 }
