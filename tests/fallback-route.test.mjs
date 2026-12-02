@@ -29,6 +29,11 @@ test('fallback forwards valid dotted, underscored, and legacy hyphen usernames',
   assert.equal(redirectFor('/clients/j.o.s.e.e'), '/clients/?u=j.o.s.e.e');
 });
 
+test('fallback forwards legal routes directly instead of treating them as usernames', () => {
+  assert.equal(redirectFor('/privacy'), '/privacy.html');
+  assert.equal(redirectFor('/terms'), '/terms.html');
+});
+
 // A fallback route is not a database lookup. It must still refuse path-like
 // values and edge punctuation instead of forwarding a changed account key.
 test('fallback refuses unsafe or malformed username route segments', () => {
