@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const page = fs.readFileSync(new URL('../order/index.html', import.meta.url), 'utf8');
 
@@ -33,4 +34,21 @@ test('offer cards enforce 50/50 column grid and branch long titles across lines'
   assert.match(page, /-webkit-line-clamp:\s*2/);
   assert.match(page, /line-clamp:\s*2/);
   assert.match(page, /overflow-wrap:\s*break-word/);
+});
+
+test('a previous subscription pause clears when Online Mode becomes free', () => {
+  // Execute the real order gate without booting Firebase or sending an order.
+  const gateSource = page.slice(page.indexOf('function siteLinkMode('), page.indexOf('function resumeOrderPage('));
+  const gate = vm.runInNewContext(`${gateSource}\nsiteLinkGate`, { tsMillis: (value) => value || 0 });
+  const agent = {
+    webOrdersOn: true, phoneNumber: '0712345678', siteLinkMode: 'SERVER',
+    siteLinkHealth: 'PAUSED', siteLinkPauseReason: 'SERVER_SUBSCRIPTION_EXPIRED',
+  };
+  const free = { configured: true, server: { price: 0 }, maxPending: 5 };
+  assert.equal(gate(agent, free).ok, true);
+  assert.equal(gate({ ...agent, adminWebOrdersDisabled: true }, free).ok, false);
+  assert.equal(gate({ ...agent, webOrdersOn: false }, free).ok, false);
+  assert.equal(gate({ ...agent, siteLinkServerPending: 5 }, free).ok, false);
+  assert.equal(gate({ ...agent, siteLinkPauseReason: '' }, free).ok, false);
+  assert.equal(gate(agent, { ...free, server: { price: 70 } }).ok, false);
 });

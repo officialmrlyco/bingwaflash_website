@@ -1442,7 +1442,7 @@ window.syncSameNumber = function() {
 <script type="module">
 import { cleanAgentProfile } from "/profile-names.mjs?v=20261019-1";
 import { localPhone } from "/order/phone-input.mjs?v=20261116-phone";
-import { showCurrentVerificationBadge } from "/verified-agent.mjs?v=20261116-badge-default-blue";
+import { parseSiteLinkPricing, showCurrentVerificationBadge } from "/verified-agent.mjs?v=20261205-free-sitelink";
 window.normalizePhoneField = function(inputEl) {
   if (!inputEl) return;
   const normalized = localPhone(inputEl.value);
@@ -1669,22 +1669,16 @@ async function loadSiteLinkConfig() {
   try {
     const s = await withTimeout(getDoc(doc(db, "config", "sitelink")), "Order settings took too long to respond.");
     if (!s.exists()) return { configured: false, reason: "The agent's order service is still being set up." };
-    return parseSiteLinkConfig(s.data() || {});
+    return parseSiteLinkConfig(s.data() || {}, !s.metadata.fromCache);
   } catch (_) { return { configured: false, reason: "We could not verify the current order settings." }; }
 }
-function parseSiteLinkConfig(d) {
+function parseSiteLinkConfig(d, confirmedForBadge) {
   const maxOfferPrice = Math.floor(Number(d.maxOfferPrice));
   const maxPending = Math.floor(Number(d.maxPending));
   const b2cCharges = Number(d.b2cCharges);
-  const paymentNumber = String(d.number || "").trim();
-  const validPlan = p => p && Number.isFinite(Number(p.price)) && Number(p.price) >= 0 &&
-    Number.isInteger(Number(p.limit)) && Number(p.limit) >= 1 &&
-    (Number(p.price) <= 0 || p.airtime === true || p.mpesa === true) &&
-    (Number(p.price) <= 0 || p.airtime !== true || paymentNumber.length > 0);
   return {
-    configured: Number.isInteger(maxOfferPrice) && maxOfferPrice >= 10 && maxOfferPrice <= 10_000 &&
-      Number.isInteger(maxPending) && maxPending >= 1 && maxPending <= 500 &&
-      Number.isFinite(b2cCharges) && b2cCharges >= 0 && validPlan(d.server) && validPlan(d.sms),
+    ...parseSiteLinkPricing(d),
+    confirmedForBadge,
     maxOfferPrice,
     // The administrator's count cap is independent from the price ceiling.
     maxOffers: parseMaxOffers(d),
@@ -1719,10 +1713,15 @@ function siteLinkGate(agent, cfg) {
   }
   if (!hasActiveWebOrderSubscription(agent, cfg)) return { ok: false, reason: "The agent's selected order service is not active. Please contact the agent to renew it." };
   const health = String(agent.siteLinkHealth || "READY").toUpperCase();
-  if (["PAUSED", "CAPACITY", "PROBLEM", "UNHEALTHY", "ERROR"].includes(health)) {
+  const mode = siteLinkMode(agent);
+  // An old billing pause has cleared when the selected plan qualifies again.
+  // Genuine delivery errors and the live queue capacity still block checkout.
+  const recoveredSubscription = health === "PAUSED" &&
+    String(agent.siteLinkPauseReason || "").toUpperCase() === `${mode}_SUBSCRIPTION_EXPIRED`;
+  if (!recoveredSubscription && ["PAUSED", "CAPACITY", "PROBLEM", "UNHEALTHY", "ERROR"].includes(health)) {
     return { ok: false, reason: "This agent is experiencing problems. Please contact the agent or try again later." };
   }
-  if (siteLinkMode(agent) === "SERVER" && Number(agent.siteLinkServerPending || 0) >= cfg.maxPending) {
+  if (mode === "SERVER" && Number(agent.siteLinkServerPending || 0) >= cfg.maxPending) {
     return { ok: false, reason: "This agent is experiencing problems. Please contact the agent or try again later." };
   }
   return { ok: true };
@@ -1743,19 +1742,33 @@ function startSiteLinkListeners(agentName) {
   // Agent Profile owns the single customer contact; a second SiteLink phone
   // can drift and leave customers calling an obsolete number.
   const contact = () => agentProfile?.phoneNumber || "";
-  onSnapshot(doc(db, "config", "sitelink"), snap => {
-    if (!snap.exists()) return showMaintenance(agentName, contact(), "Ordering is temporarily unavailable.");
-    siteLinkConfig = parseSiteLinkConfig(snap.data() || {});
+  const refreshBadge = () => showCurrentVerificationBadge(
+    agentProfile, el("verified-badge"), el("ag-verified-note"),
+    siteLinkConfig?.confirmedForBadge ? siteLinkConfig : undefined
+  );
+  onSnapshot(doc(db, "config", "sitelink"), { includeMetadataChanges: true }, snap => {
+    if (!snap.exists()) {
+      siteLinkConfig = null;
+      refreshBadge();
+      return showMaintenance(agentName, contact(), "Ordering is temporarily unavailable.");
+    }
+    siteLinkConfig = parseSiteLinkConfig(snap.data() || {}, !snap.metadata.fromCache);
+    refreshBadge();
     const gate = siteLinkGate(agentProfile || {}, siteLinkConfig);
     if (!gate.ok) showMaintenance(agentName, contact(), gate.reason);
     else if (pageReady) {
       refreshOfferCatalog();
       if (el("maintenance-state").style.display === "block") resumeOrderPage();
     }
-  }, () => showMaintenance(agentName, contact(), "Unable to verify ordering right now."));
+  }, () => {
+    siteLinkConfig = null;
+    refreshBadge();
+    showMaintenance(agentName, contact(), "Unable to verify ordering right now.");
+  });
   onSnapshot(doc(db, "publicAgents", USERNAME), snap => {
     if (!snap.exists()) return showMaintenance(agentName, contact());
     agentProfile = cleanAgentProfile({ ...(agentProfile || {}), ...snap.data() });
+    refreshBadge();
     // Refresh saved order and selection on live catalog changes as well as cap changes.
     try {
       const currentOffers = JSON.parse(String(snap.data().offersJson || "[]"));
@@ -2000,8 +2013,9 @@ async function init() {
     }
 
     el("ag-name").textContent = businessName;
-    // Apply current review and subscription eligibility, then hide automatically at expiry.
-    showCurrentVerificationBadge(agentProfile, el("verified-badge"), el("ag-verified-note"));
+    // Use the same pricing snapshot for checkout and the initial badge state.
+    showCurrentVerificationBadge(agentProfile, el("verified-badge"), el("ag-verified-note"),
+      siteLinkConfig?.confirmedForBadge ? siteLinkConfig : undefined);
     el("ag-handle").textContent = "AGENT " + n.toUpperCase();
     // Immutable R2 URLs stay in the browser cache; initials are the safe fallback.
     renderAgentAvatar(agentProfile.profileImageUrl, businessName);

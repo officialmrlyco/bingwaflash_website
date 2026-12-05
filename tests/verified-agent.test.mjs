@@ -1,6 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isPubliclyVerifiedAgent, publicVerifiedBadgeColor, showCurrentVerificationBadge } from '../verified-agent.mjs';
+import { isPubliclyVerifiedAgent, parseSiteLinkPricing, publicVerifiedBadgeColor, showCurrentVerificationBadge } from '../verified-agent.mjs';
+
+test('a reviewed free Online badge follows the configured selected mode', () => {
+  const now = Date.now();
+  const raw = {
+    maxOfferPrice: 500, maxPending: 5, b2cCharges: 0,
+    server: { price: 0, limit: 3 },
+    sms: { price: 99, limit: 3, mpesa: true },
+  };
+  const free = parseSiteLinkPricing(raw);
+  const paid = parseSiteLinkPricing({ ...raw, server: raw.sms });
+  const profile = {
+    isVerified: true, siteLinkMode: 'SERVER', verificationReviewApproved: true,
+    siteLinkServerSubscriptionStatus: 'FREE',
+  };
+  // A stale per-agent FREE value cannot outlive the actual zero-price plan.
+  assert.equal(isPubliclyVerifiedAgent(profile, now, free), true);
+  assert.equal(isPubliclyVerifiedAgent(profile, now, paid), false);
+  assert.equal(isPubliclyVerifiedAgent({ ...profile, siteLinkMode: 'SMS' }, now, free), false);
+  assert.equal(isPubliclyVerifiedAgent({ ...profile, verificationReviewApproved: false }, now, free), false);
+  assert.equal(isPubliclyVerifiedAgent({ ...profile, isVerified: false }, now, free), false);
+  assert.equal(isPubliclyVerifiedAgent(profile, now, parseSiteLinkPricing({ server: raw.server })), false);
+  const oldMirror = { ...profile, verificationReviewApproved: undefined, verificationExpiresAt: now - 1 };
+  assert.equal(isPubliclyVerifiedAgent(oldMirror, now, free), true);
+  assert.equal(isPubliclyVerifiedAgent(oldMirror, now, paid), false);
+});
 
 const now = 1_800_000_000_000;
 const futureTimestamp = (millis) => ({ toMillis: () => millis });

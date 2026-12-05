@@ -1,3 +1,10 @@
+## Free Online Mode badge and stale billing pause (2026-12-05)
+
+- Public order and client pages use the server-published review proof with the selected mode's current price. An existing dated public review remains compatible while the backend mirror transitions to the explicit Boolean. When current free eligibility ends, a valid paid review deadline and paid entitlement can still display the badge.
+- Order reuses its pricing and public-agent subscriptions. Reviewed registration pages observe only the public profile and shared pricing. No private profile read was added. Avoid treating saved FREE status as pricing authority or publishing the private review timestamp.
+- An otherwise enabled storefront may have PAUSED health from a past selected-mode subscription expiry. Once checkout confirms present access, that exact billing reason clears for display and admission. Manual pause, admin lock, capacity and unrelated delivery health still gate ordering.
+- Focused badge, order-catalog UI and branding tests passed. The full suite also reproduces six pre-existing checkout progress fixture failures on clean HEAD. Both embedded browser modules passed syntax checks. No hosting publication was performed.
+
 ## Vendora Public Website & Auth Redesign: Modern Layout & Visual Elevation (2026-11-02)
 
 - Redesigned and refactored the Vendora public website (`myvendora.co.ke`), `/auth`, and all subpages (`VendoraWeb/policy/index.html`, `VendoraWeb/terms/index.html`, `VendoraWeb/privacy.html`), adhering to modern executive landing page architecture inspired by `home.bingwastore.com` while maintaining Vendora's signature brand blue palette (`#2563eb`, `#1d4ed8`, `#060b17`, `#0b1329`).

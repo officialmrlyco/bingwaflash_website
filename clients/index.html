@@ -873,7 +873,7 @@ main.client-main{
 <script type="module">
 import { cleanAgentProfile, cleanDisplayName } from "/profile-names.mjs?v=20261019-1";
 import { localPhone } from "/order/phone-input.mjs?v=20261116-phone";
-import { showCurrentVerificationBadge } from "/verified-agent.mjs?v=20261116-badge-default-blue";
+import { hasPublishedVerificationReview, parseSiteLinkPricing, showCurrentVerificationBadge } from "/verified-agent.mjs?v=20261205-free-sitelink";
 window.normalizeClientPhoneField = function(inputEl) {
   if (!inputEl) return;
   const normalized = localPhone(inputEl.value);
@@ -901,7 +901,7 @@ window.updateReportMailto = function(linkEl) {
   linkEl.href = `mailto:support@bingwaflash.co.ke?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, onSnapshot, setDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 
 const FC = {
@@ -1152,8 +1152,31 @@ async function init() {
     // Immutable image URLs are safely reused by the browser cache.
     renderAgentAvatar(agentProfile.profileImageUrl, businessName);
     $('ag-name').textContent = businessName;
-    // Apply current review and subscription eligibility, then hide automatically at expiry.
-    showCurrentVerificationBadge(agentProfile, $('verified-badge'), $('ag-verified-note'));
+    // Only a reviewed storefront needs live pricing and approval updates.
+    // The registration form stays usable if either badge read is unavailable.
+    let badgeProfile = agentProfile;
+    let badgePricing;
+    const refreshBadge = () => showCurrentVerificationBadge(
+      badgeProfile, $('verified-badge'), $('ag-verified-note'), badgePricing
+    );
+    refreshBadge();
+    if (agentProfile.isVerified === true && hasPublishedVerificationReview(agentProfile)) {
+      badgeProfile = null;
+      onSnapshot(doc(db, 'publicAgents', USERNAME), { includeMetadataChanges: true }, (snap) => {
+        badgeProfile = snap.metadata.fromCache ? null : snap.data();
+        refreshBadge();
+      }, () => {
+        badgeProfile = null;
+        refreshBadge();
+      });
+      onSnapshot(doc(db, 'config', 'sitelink'), { includeMetadataChanges: true }, (snap) => {
+        badgePricing = !snap.metadata.fromCache && snap.exists() ? parseSiteLinkPricing(snap.data()) : undefined;
+        refreshBadge();
+      }, () => {
+        badgePricing = undefined;
+        refreshBadge();
+      });
+    }
     $('ag-handle').textContent = 'AGENT ' + displayName.toUpperCase();
     $('agent-bar').style.display = 'flex';
     $('reg-title').textContent = `Register as ${displayName}'s Client`;
