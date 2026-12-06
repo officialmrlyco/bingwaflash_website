@@ -331,3 +331,11 @@ Read the parent workspace AGENTS.md first. This repository is the public source 
   - Added clear disclosures for Bingwa Flash email communications (distinguishing essential account/security/billing/service emails from optional promotional/marketing emails from `marketer@bingwaflash.co.ke` / `support@bingwaflash.co.ke` delivered via **Resend**, requiring express opt-in consent, providing a free `Unsubscribe` / opt-out link, retaining minimal suppression records, and linking `https://resend.com/legal/privacy-policy`). Under Kenya's Data Protection Act, 2019 (Section 37) and Data Protection (General) Regulations, 2021 (Regulations 14–18), updating Terms/Privacy does not retroactively supply consent for marketing emails to non-opted-in users; promotional sends must target opted-in recipients and honour unsubscribes immediately.
 - Fixed `404.html` so `/terms` redirects to `/terms.html` (matching `/privacy` -> `/privacy.html`) instead of falling through to `/order/?u=terms`.
 - Added `tests/legal-pages.test.mjs` and updated `tests/fallback-route.test.mjs`; ran `legal-pages`, `fallback-route`, `agent-public-branding`, `order-page-ui`, `order-status-controller`, `profile-and-phone`, `release-metadata`, `sitelink-offer-policy`, and `verified-agent` test files via `node --test` (40/40 passed; `tests/order-payment-progress.test.mjs` has pre-existing unrelated failures and was left untouched).
+
+
+## Release v1.4.6 metadata (2026-12-06)
+
+- Keep `version.json` aligned to the verified v46 asset: `18,480,246` bytes (`17.6 MB`), SHA-256 `493a67b95b849ca424f7773234391902eaf5f1f0dab3addfd42d6ed7feb57417`, and URL query `?build=493a67b95b849ca4` for cache refresh.
+- Set `versionCode` `46`, `versionName` `1.4.6`.
+- `tests/release-metadata.test.mjs` verifies the JSON shape and exact v46 metadata.
+- Homepage `#latest-update` highlights Official Offers Catalog & smart updates, restored Commission dashboard & Safaricom weekly SMS tracking, compact M-PESA Reversals UI, USSD Scheduler & Mapping Failure diagnostics, and EngageBot / free SiteLink verified badge / token reset recovery fixes.

@@ -1,8 +1,8 @@
 {
-  "versionCode": 45,
-  "versionName": "1.4.5",
-  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v45/BingwaFlash_v1.4.5.apk?build=51ac00ef74202509",
-  "apkSha256": "51ac00ef742025096f5d1d6169ca01d1d7aaf6ebad71a3e3caea981914c966d8",
-  "apkSizeBytes": 18381878,
-  "notes": "Offer Mixer with named bundle plans, native Manage Portal total-device plans and access controls, redesigned USSD Mapping with Skip/Restore controls, direct recovery actions and graceful Stop draining, expanded Marketer limits, Custom Offer SMS Triggers, Masking Auto Reply, per-client bot bans, Reversal Settings screen, and app-wide popup/drawer/save-bar polish."
+  "versionCode": 46,
+  "versionName": "1.4.6",
+  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v46/BingwaFlash_v1.4.6.apk?build=493a67b95b849ca4",
+  "apkSha256": "493a67b95b849ca424f7773234391902eaf5f1f0dab3addfd42d6ed7feb57417",
+  "apkSizeBytes": 18480246,
+  "notes": "Official Offers Catalog with smart USSD+price update detection, restored Commission dashboard and Safaricom weekly SMS tracking, compact M-PESA Reversals UI with sticky date grouping, USSD Scheduler contact/save fixes, Transaction Details Mapping Failure diagnostics, EngageBot unmatched payment routing fixes, and free SiteLink verified badges."
 }
