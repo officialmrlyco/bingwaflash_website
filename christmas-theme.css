@@ -1,0 +1,295 @@
+/*
+ * Seasonal Christmas & Winter Ice theme for bingwaflash.co.ke.
+ * Scoped under html[data-season="christmas"] so the entire holiday look
+ * can be toggled off cleanly with a single flag in christmas-theme.js.
+ * Designed for high contrast in both dark and light modes with zero layout shift.
+ */
+
+html[data-season="christmas"] {
+  --xmas-red: #dc2626;
+  --xmas-gold: #eab308;
+  --xmas-evergreen: #15a76c;
+}
+
+html[data-season="christmas"][data-theme="dark"] {
+  --xmas-ice: #bae6fd;
+  --xmas-ice-strong: #7dd3fc;
+  --xmas-ice-soft: rgba(186, 230, 253, 0.14);
+  --xmas-ice-border: rgba(186, 230, 253, 0.28);
+  --xmas-ice-glow: rgba(125, 211, 252, 0.18);
+  --xmas-frost-bg: linear-gradient(180deg, rgba(186, 230, 253, 0.08) 0%, rgba(14, 20, 16, 0) 60%);
+  --xmas-backdrop-grad: radial-gradient(ellipse 85% 42% at 50% -6%, rgba(125, 211, 252, 0.15) 0%, rgba(21, 167, 108, 0.07) 42%, transparent 76%);
+  --xmas-icicle-fill: rgba(224, 242, 254, 0.28);
+  --xmas-icicle-stroke: rgba(186, 230, 253, 0.45);
+  --xmas-ribbon-bg: linear-gradient(135deg, rgba(21, 167, 108, 0.14), rgba(56, 189, 248, 0.14));
+  --xmas-ribbon-text: #e0f2fe;
+}
+
+html[data-season="christmas"][data-theme="light"] {
+  --xmas-ice: #0284c7;
+  --xmas-ice-strong: #0369a1;
+  --xmas-ice-soft: rgba(14, 165, 233, 0.11);
+  --xmas-ice-border: rgba(14, 165, 233, 0.34);
+  --xmas-ice-glow: rgba(14, 165, 233, 0.14);
+  --xmas-frost-bg: linear-gradient(180deg, rgba(224, 242, 254, 0.65) 0%, rgba(251, 252, 251, 0) 58%);
+  --xmas-backdrop-grad: radial-gradient(ellipse 85% 42% at 50% -6%, rgba(56, 189, 248, 0.18) 0%, rgba(21, 167, 108, 0.06) 45%, transparent 78%);
+  --xmas-icicle-fill: rgba(14, 165, 233, 0.16);
+  --xmas-icicle-stroke: rgba(2, 132, 199, 0.36);
+  --xmas-ribbon-bg: linear-gradient(135deg, rgba(236, 253, 245, 0.95), rgba(224, 242, 254, 0.95));
+  --xmas-ribbon-text: #0c4a6e;
+}
+
+/* Keep page content above the ambient backdrop while preserving modal z-indexes. */
+html[data-season="christmas"] main,
+html[data-season="christmas"] footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dedicated ambient winter frost glow (never uses body::before). */
+.bf-xmas-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--xmas-backdrop-grad);
+}
+
+/* Full-viewport falling snow and ice crystal canvas. */
+#bf-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+/* On /order/, render snow cleanly above cards yet strictly below sticky header (80) and modals (150+). */
+html[data-season="christmas"][data-season-level="rich"] #bf-snow-canvas {
+  z-index: 70;
+}
+
+/* Frosted icicle & fairy-light strip draped under sticky headers. */
+.bf-xmas-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.bf-xmas-icicles {
+  display: block;
+  width: 100%;
+  height: 14px;
+}
+
+.bf-xmas-icicles path {
+  fill: var(--xmas-icicle-fill);
+  stroke: var(--xmas-icicle-stroke);
+  stroke-width: 1;
+}
+
+.bf-xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 12px;
+}
+
+.bf-xmas-bulb {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 1px;
+  opacity: 0.88;
+  animation: bfXmasTwinkle 2.8s ease-in-out infinite;
+}
+
+.bf-xmas-bulb--ice {
+  background: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.75) !important;
+}
+
+.bf-xmas-bulb--gold {
+  background: #facc15;
+  box-shadow: 0 0 6px rgba(250, 204, 21, 0.75) !important;
+  animation-delay: 0.7s;
+}
+
+.bf-xmas-bulb--red {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.75) !important;
+  animation-delay: 1.4s;
+}
+
+.bf-xmas-bulb--green {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.75) !important;
+  animation-delay: 2.1s;
+}
+
+@keyframes bfXmasTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Festive season pill on the /order/ storefront. */
+.bf-xmas-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--xmas-ribbon-bg);
+  border: 1px solid var(--xmas-ice-border);
+  color: var(--xmas-ribbon-text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  box-shadow: 0 4px 18px var(--xmas-ice-glow) !important;
+}
+
+.bf-xmas-ribbon-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.bf-xmas-ribbon svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--xmas-ice);
+}
+
+.bf-xmas-ribbon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--xmas-red);
+  flex-shrink: 0;
+}
+
+/* Rich winter frost treatment on /order/ cards without altering grid tracks or clamps. */
+html[data-season="christmas"][data-season-level="rich"] .agent-hero-card {
+  position: relative;
+  overflow: hidden;
+  background-image: var(--xmas-frost-bg);
+  border-color: var(--xmas-ice-border) !important;
+  box-shadow: 0 10px 34px var(--xmas-ice-glow) !important;
+}
+
+.bf-xmas-corner {
+  position: absolute;
+  top: 10px;
+  width: 34px;
+  height: 34px;
+  color: var(--xmas-ice);
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.bf-xmas-corner--left { left: 10px; }
+.bf-xmas-corner--right { right: 10px; transform: scaleX(-1); }
+
+html[data-season="christmas"][data-season-level="rich"] .ag-avatar-circle {
+  box-shadow: 0 0 0 2px var(--g), 0 0 0 6px var(--xmas-ice-soft) !important;
+}
+
+html[data-season="christmas"][data-season-level="rich"] .order-explainer > div,
+html[data-season="christmas"][data-season-level="rich"] .checkout-panel {
+  border-color: var(--xmas-ice-border) !important;
+  background-image: var(--xmas-frost-bg);
+}
+
+html[data-season="christmas"][data-season-level="rich"] .offer-card {
+  border-color: var(--xmas-ice-border);
+  background-image: linear-gradient(180deg, var(--xmas-ice-soft) 0%, transparent 32%);
+}
+
+html[data-season="christmas"][data-season-level="rich"] .offer-card:hover {
+  border-color: var(--xmas-ice) !important;
+  box-shadow: 0 6px 20px var(--xmas-ice-glow) !important;
+}
+
+html[data-season="christmas"][data-season-level="rich"] .offer-card.selected {
+  border-color: var(--g) !important;
+  outline: 2px solid var(--g);
+  box-shadow: 0 0 0 4px var(--xmas-ice-soft) !important;
+}
+
+/* Homepage, Clients, Legal, and Auth subtle winter ice highlights. */
+html[data-season="christmas"] .home-header,
+html[data-season="christmas"] .client-header,
+html[data-season="christmas"] header.order-header {
+  border-bottom-color: var(--xmas-ice-border) !important;
+}
+
+html[data-season="christmas"] .hero-badge {
+  border-color: var(--xmas-ice-border);
+  box-shadow: 0 0 18px var(--xmas-ice-glow) !important;
+}
+
+html[data-season="christmas"] .stats-box,
+html[data-season="christmas"] .quick-card,
+html[data-season="christmas"] .release-update-card,
+html[data-season="christmas"] .step-card,
+html[data-season="christmas"] .feature-card,
+html[data-season="christmas"] .faq-card,
+html[data-season="christmas"] .home-cta-banner,
+html[data-season="christmas"] .form-card {
+  border-color: var(--xmas-ice-border);
+}
+
+html[data-season="christmas"][data-season-level="medium"] .agent-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--xmas-ice-border) !important;
+  background-image: var(--xmas-frost-bg);
+}
+
+html[data-season="christmas"][data-season-level="subtle"] .page-hero {
+  background-image: var(--xmas-frost-bg);
+  border-bottom: 1px solid var(--xmas-ice-border);
+}
+
+html[data-season="christmas"][data-season-level="subtle"] .card {
+  border-color: var(--xmas-ice-border) !important;
+  box-shadow: 0 10px 30px var(--xmas-ice-glow) !important;
+}
+
+/* Frosted snow-cap border along footers while keeping LYCO credit intact. */
+html[data-season="christmas"] .lyco-site-footer,
+html[data-season="christmas"] .home-footer {
+  border-top-color: var(--xmas-ice-border);
+  background-image: linear-gradient(180deg, var(--xmas-ice-soft) 0%, transparent 24px);
+}
+
+/* Respect reduced motion preferences cleanly. */
+@media (prefers-reduced-motion: reduce) {
+  .bf-xmas-bulb {
+    animation: none !important;
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 480px) {
+  .bf-xmas-garland { height: 15px; }
+  .bf-xmas-ribbon { font-size: 0.7rem; padding: 5px 12px; }
+  .bf-xmas-corner { width: 26px; height: 26px; }
+}
