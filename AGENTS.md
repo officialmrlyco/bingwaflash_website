@@ -339,3 +339,10 @@ Read the parent workspace AGENTS.md first. This repository is the public source 
 - Set `versionCode` `46`, `versionName` `1.4.6`.
 - `tests/release-metadata.test.mjs` verifies the JSON shape and exact v46 metadata.
 - Homepage `#latest-update` highlights Official Offers Catalog & smart updates, restored Commission dashboard & Safaricom weekly SMS tracking, compact M-PESA Reversals UI, USSD Scheduler & Mapping Failure diagnostics, and EngageBot / free SiteLink verified badge / token reset recovery fixes.
+
+## Release v1.4.7 metadata (2026-12-08)
+
+- Keep `version.json` aligned to the verified v47 asset: `11,188,157` bytes (`10.7 MB`), SHA-256 `a211ede01980ed69586078b254e4b27098ffef4f17ac611f1bddfc23b76e75e6`, and URL query `?build=a211ede01980ed69` for cache refresh.
+- Set `versionCode` `47`, `versionName` `1.4.7`.
+- `tests/release-metadata.test.mjs` verifies the JSON shape and exact v47 metadata.
+- Homepage `#latest-update` highlights full encrypted `.bfb` backups & `BingwaFlash/` storage folders, configurable per-blocker Hold Recovery (Ask First vs Auto-Queue), Bingwa Sokoni same-day repeat routing & `ANY`/`ALL` SMS verification, Marketer built-in 5–10s SMS pacing cooldown, optional Advanced catalog mapping, offline Automation re-enable, and ~40% smaller R8 APK (`10.7 MB`).

@@ -1,8 +1,8 @@
 {
-  "versionCode": 46,
-  "versionName": "1.4.6",
-  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v46/BingwaFlash_v1.4.6.apk?build=493a67b95b849ca4",
-  "apkSha256": "493a67b95b849ca424f7773234391902eaf5f1f0dab3addfd42d6ed7feb57417",
-  "apkSizeBytes": 18480246,
-  "notes": "Official Offers Catalog with smart USSD+price update detection, restored Commission dashboard and Safaricom weekly SMS tracking, compact M-PESA Reversals UI with sticky date grouping, USSD Scheduler contact/save fixes, Transaction Details Mapping Failure diagnostics, EngageBot unmatched payment routing fixes, and free SiteLink verified badges."
+  "versionCode": 47,
+  "versionName": "1.4.7",
+  "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v47/BingwaFlash_v1.4.7.apk?build=a211ede01980ed69",
+  "apkSha256": "a211ede01980ed69586078b254e4b27098ffef4f17ac611f1bddfc23b76e75e6",
+  "apkSizeBytes": 11188157,
+  "notes": "Full encrypted account backup (.bfb) with root BingwaFlash/ storage folders and 40-tx restore cutoff, configurable per-blocker Hold Recovery (Ask First vs Auto-Queue), per-offer Bingwa Sokoni same-day repeat routing, retired Alternative USSD with ANY/ALL SMS verification and Any sender matching, Marketer built-in 5-10s SMS pacing cooldown, optional Advanced catalog mapping, offline Automation re-enable, and ~40% smaller R8 release APK."
 }
