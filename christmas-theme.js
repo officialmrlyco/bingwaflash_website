@@ -26,7 +26,7 @@
   var level = "subtle";
   if (path === "/order" || path.indexOf("/order/") === 0) {
     level = "rich";
-  } else if (path === "/" || path === "/index.html" || path === "/clients" || path.indexOf("/clients/") === 0) {
+  } else if (path === "/" || path.indexOf("/index.html") === 0 || path === "/clients" || path.indexOf("/clients/") === 0) {
     level = "medium";
   }
 
@@ -46,7 +46,7 @@
     return el;
   }
 
-  /* Create a crisp 6-arm crystal snowflake icon for ribbons and card corners. */
+  /* Create a crisp 6-arm crystal snowflake icon for ribbons and swags. */
   function buildSnowflakeSvg(className) {
     var svg = createSvgElement("svg", {
       viewBox: "0 0 24 24",
@@ -79,6 +79,194 @@
       }));
     });
     return svg;
+  }
+
+  /* Crisp Santa hat illustration positioned on the top-right rim of the agent avatar. */
+  function buildSantaHatSvg() {
+    var svg = createSvgElement("svg", {
+      class: "bf-xmas-santa-hat",
+      viewBox: "0 0 64 56",
+      fill: "none",
+      "aria-hidden": "true"
+    });
+    // Crimson cap crown + deeper fold shadow
+    svg.appendChild(createSvgElement("path", {
+      d: "M10 38 C13 18, 28 7, 45 12 C51 14, 54 19, 51 24 C46 21, 39 21, 36 27 L44 37 Z",
+      fill: "#dc2626"
+    }));
+    svg.appendChild(createSvgElement("path", {
+      d: "M29 13 C38 11, 47 14, 51 24 C46 21, 39 21, 36 27 L25 25 C27 19, 28 16, 29 13 Z",
+      fill: "#b91c1c",
+      opacity: "0.55"
+    }));
+    // Fluffy snow-white pom-pom
+    svg.appendChild(createSvgElement("circle", {
+      cx: "52",
+      cy: "24",
+      r: "6.2",
+      fill: "#f8fafc",
+      stroke: "var(--xmas-fur-stroke)",
+      "stroke-width": "1.2"
+    }));
+    // Fluffy snow-white fur cuff
+    svg.appendChild(createSvgElement("rect", {
+      x: "6",
+      y: "35",
+      width: "41",
+      height: "11",
+      rx: "5.5",
+      fill: "#f8fafc",
+      stroke: "var(--xmas-fur-stroke)",
+      "stroke-width": "1.2"
+    }));
+    return svg;
+  }
+
+  /* Evergreen holly leaves & crimson berries cluster for the bottom-left avatar arc. */
+  function buildHollySvg() {
+    var svg = createSvgElement("svg", {
+      class: "bf-xmas-holly",
+      viewBox: "0 0 56 44",
+      fill: "none",
+      "aria-hidden": "true"
+    });
+    // Two scalloped holly leaves
+    svg.appendChild(createSvgElement("path", {
+      d: "M24 24 C17 16, 8 15, 4 21 C8 25, 8 30, 5 35 C12 36, 19 32, 24 24 Z",
+      fill: "#15a76c",
+      stroke: "#0d8d59",
+      "stroke-width": "1.2"
+    }));
+    svg.appendChild(createSvgElement("path", {
+      d: "M26 24 C29 13, 38 9, 46 12 C44 17, 46 22, 51 25 C43 29, 34 29, 26 24 Z",
+      fill: "#0d8d59",
+      stroke: "#065f46",
+      "stroke-width": "1.2"
+    }));
+    // Leaf veins
+    svg.appendChild(createSvgElement("path", {
+      d: "M9 27 L21 24 M28 23 L43 17",
+      stroke: "rgba(255,255,255,0.45)",
+      "stroke-width": "1.1",
+      "stroke-linecap": "round"
+    }));
+    // Three glossy berries
+    var berries = [
+      { cx: 22, cy: 27, r: 4.3 },
+      { cx: 29, cy: 29, r: 4.1 },
+      { cx: 25, cy: 21.5, r: 4.2 }
+    ];
+    berries.forEach(function (b) {
+      svg.appendChild(createSvgElement("circle", {
+        cx: b.cx,
+        cy: b.cy,
+        r: b.r,
+        fill: "#ef4444",
+        stroke: "#991b1b",
+        "stroke-width": "0.9"
+      }));
+      svg.appendChild(createSvgElement("circle", {
+        cx: b.cx - 1.2,
+        cy: b.cy - 1.2,
+        r: 1.1,
+        fill: "#fecaca"
+      }));
+    });
+    return svg;
+  }
+
+  /* Crisp 4-point diamond star glint for framing avatar & cards. */
+  function buildSparkleSvg(className) {
+    var svg = createSvgElement("svg", {
+      class: className,
+      viewBox: "0 0 24 24",
+      fill: "currentColor",
+      "aria-hidden": "true"
+    });
+    svg.appendChild(createSvgElement("path", {
+      d: "M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"
+    }));
+    return svg;
+  }
+
+  /* Corner evergreen pine-bough swag with hanging ornament baubles and frost crystal. */
+  function buildPineSwagSvg(className) {
+    var svg = createSvgElement("svg", {
+      class: className,
+      viewBox: "0 0 88 80",
+      fill: "none",
+      "aria-hidden": "true"
+    });
+    // Evergreen bough silhouette
+    svg.appendChild(createSvgElement("path", {
+      d: "M0 0 L74 0 C64 12, 50 18, 36 22 C28 36, 18 52, 0 64 Z",
+      fill: "rgba(21, 167, 108, 0.24)"
+    }));
+    svg.appendChild(createSvgElement("path", {
+      d: "M2 8 Q28 10 58 4 M6 22 Q24 22 40 16 M8 36 Q18 32 26 24",
+      stroke: "#15a76c",
+      "stroke-width": "2",
+      "stroke-linecap": "round"
+    }));
+    // Hanging red & gold ornaments
+    svg.appendChild(createSvgElement("line", {
+      x1: "46", y1: "8", x2: "46", y2: "25",
+      stroke: "var(--xmas-ice)", "stroke-width": "1.2", opacity: "0.7"
+    }));
+    svg.appendChild(createSvgElement("circle", {
+      cx: "46", cy: "30", r: "5.5",
+      fill: "#ef4444", stroke: "#fca5a5", "stroke-width": "0.9"
+    }));
+    svg.appendChild(createSvgElement("line", {
+      x1: "22", y1: "22", x2: "22", y2: "41",
+      stroke: "var(--xmas-ice)", "stroke-width": "1.2", opacity: "0.7"
+    }));
+    svg.appendChild(createSvgElement("circle", {
+      cx: "22", cy: "46", r: "4.6",
+      fill: "#facc15", stroke: "#fef08a", "stroke-width": "0.9"
+    }));
+    // Frost accent crystal
+    svg.appendChild(createSvgElement("path", {
+      d: "M65 18 L65 30 M59 24 L71 24 M60.8 19.8 L69.2 28.2 M69.2 19.8 L60.8 28.2",
+      stroke: "var(--xmas-ice)", "stroke-width": "1.5", "stroke-linecap": "round", opacity: "0.85"
+    }));
+    return svg;
+  }
+
+  /* Compact icicle & twinkling fairy-light top trim for checkout form and popups. */
+  function buildCardGarland(bulbCount) {
+    var garland = document.createElement("div");
+    garland.className = "bf-xmas-card-garland";
+    garland.setAttribute("aria-hidden", "true");
+
+    var icicleSvg = createSvgElement("svg", {
+      class: "bf-xmas-icicles",
+      viewBox: "0 0 440 12",
+      preserveAspectRatio: "none"
+    });
+    icicleSvg.appendChild(createSvgElement("path", {
+      d: "M0,0 L18,0 L12,10 L6,0 L42,0 L35,7 L29,0 L70,0 L62,11 L54,0 L102,0 L95,7 L88,0 L134,0 L126,11 L118,0 L166,0 L159,6 L152,0 L200,0 L192,11 L184,0 L236,0 L229,7 L222,0 L272,0 L264,11 L256,0 L306,0 L299,7 L292,0 L342,0 L334,11 L326,0 L376,0 L369,6 L362,0 L412,0 L404,10 L396,0 L440,0 L432,7 L426,0 Z"
+    }));
+    garland.appendChild(icicleSvg);
+
+    var lights = document.createElement("div");
+    lights.className = "bf-xmas-lights";
+    var palette = ["ice", "gold", "red", "green"];
+    for (var i = 0; i < bulbCount; i++) {
+      var bulb = document.createElement("span");
+      bulb.className = "bf-xmas-bulb bf-xmas-bulb--" + palette[i % palette.length];
+      lights.appendChild(bulb);
+    }
+    garland.appendChild(lights);
+    return garland;
+  }
+
+  /* Inject seasonal garlands + swags onto a panel or modal card without blocking clicks. */
+  function decorateCardSurface(card, bulbCount) {
+    if (!card || card.querySelector(".bf-xmas-card-garland")) return;
+    card.insertBefore(buildCardGarland(bulbCount), card.firstChild);
+    card.appendChild(buildPineSwagSvg("bf-xmas-mini-swag bf-xmas-mini-swag--left"));
+    card.appendChild(buildPineSwagSvg("bf-xmas-mini-swag bf-xmas-mini-swag--right"));
   }
 
   /* Inject ambient frost backdrop, header icicle garlands, and /order/ winter accents. */
@@ -144,10 +332,28 @@
         content.insertBefore(wrap, agentBar);
       }
 
-      if (agentBar && !agentBar.querySelector(".bf-xmas-corner")) {
-        agentBar.appendChild(buildSnowflakeSvg("bf-xmas-corner bf-xmas-corner--left"));
-        agentBar.appendChild(buildSnowflakeSvg("bf-xmas-corner bf-xmas-corner--right"));
+      // Wrap #ag-av safely outside its inner DOM so renderAgentAvatar() never wipes decorations.
+      var avatar = document.getElementById("ag-av");
+      if (agentBar && avatar && !avatar.parentElement.classList.contains("bf-xmas-avatar-stage")) {
+        var stage = document.createElement("div");
+        stage.className = "bf-xmas-avatar-stage";
+        avatar.parentNode.insertBefore(stage, avatar);
+        stage.appendChild(avatar);
+        stage.appendChild(buildSantaHatSvg());
+        stage.appendChild(buildHollySvg());
+        stage.appendChild(buildSparkleSvg("bf-xmas-avatar-sparkle bf-xmas-avatar-sparkle--tl"));
+        stage.appendChild(buildSparkleSvg("bf-xmas-avatar-sparkle bf-xmas-avatar-sparkle--br"));
       }
+
+      if (agentBar && !agentBar.querySelector(".bf-xmas-swag")) {
+        agentBar.appendChild(buildPineSwagSvg("bf-xmas-swag bf-xmas-swag--left"));
+        agentBar.appendChild(buildPineSwagSvg("bf-xmas-swag bf-xmas-swag--right"));
+      }
+
+      // Decorate inline checkout form panel and both checkout popups (#stk-screen & #result-dialog).
+      decorateCardSurface(document.getElementById("order-form"), 10);
+      decorateCardSurface(document.querySelector("#stk-screen .stk-modal-card"), 9);
+      decorateCardSurface(document.querySelector("#result-dialog .result-card"), 9);
     }
   }
 

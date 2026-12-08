@@ -35,8 +35,8 @@ test('christmas-theme assets and themed HTML pages contain zero Mojibake', () =>
 test('christmas-theme CSS and JS are linked on intended pages and excluded from scanner/stubs', () => {
   for (const page of themedPages) {
     const html = read(page);
-    assert.match(html, /christmas-theme\.css\?v=20261208-xmas/, `${page} must include christmas-theme.css`);
-    assert.match(html, /christmas-theme\.js\?v=20261208-xmas/, `${page} must include christmas-theme.js`);
+    assert.match(html, /christmas-theme\.css\?v=20261208-xmas2/, `${page} must include christmas-theme.css`);
+    assert.match(html, /christmas-theme\.js\?v=20261208-xmas2/, `${page} must include christmas-theme.js`);
   }
 
   for (const page of excludedPages) {
@@ -55,11 +55,24 @@ test('christmas-theme.js enforces kill switch, route levels, exclusions, and lif
   assert.match(js, /bf-xmas-ribbon/);
 });
 
+test('christmas-theme.js decorates profile avatar stage, checkout form, and both checkout popups safely', () => {
+  assert.match(js, /bf-xmas-avatar-stage/);
+  assert.match(js, /bf-xmas-santa-hat/);
+  assert.match(js, /bf-xmas-holly/);
+  assert.match(js, /bf-xmas-swag/);
+  assert.match(js, /bf-xmas-card-garland/);
+  assert.match(js, /order-form/);
+  assert.match(js, /#stk-screen \.stk-modal-card/);
+  assert.match(js, /#result-dialog \.result-card/);
+});
+
 test('christmas-theme.css avoids body::before and keeps overlays non-interactive and bounded', () => {
   assert.doesNotMatch(css, /body::before\s*\{/);
   assert.match(css, /#bf-snow-canvas\s*\{[^}]*pointer-events:\s*none/);
   assert.match(css, /\.bf-xmas-garland\s*\{[^}]*pointer-events:\s*none/);
   assert.match(css, /\.bf-xmas-garland\s*\{[^}]*overflow:\s*hidden/);
+  assert.match(css, /\.bf-xmas-santa-hat\s*\{[^}]*pointer-events:\s*none/);
+  assert.match(css, /\.bf-xmas-card-garland\s*\{[^}]*pointer-events:\s*none/);
   assert.match(css, /\[data-theme="dark"\]/);
   assert.match(css, /\[data-theme="light"\]/);
 });

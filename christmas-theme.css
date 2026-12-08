@@ -21,6 +21,7 @@ html[data-season="christmas"][data-theme="dark"] {
   --xmas-backdrop-grad: radial-gradient(ellipse 85% 42% at 50% -6%, rgba(125, 211, 252, 0.15) 0%, rgba(21, 167, 108, 0.07) 42%, transparent 76%);
   --xmas-icicle-fill: rgba(224, 242, 254, 0.28);
   --xmas-icicle-stroke: rgba(186, 230, 253, 0.45);
+  --xmas-fur-stroke: rgba(186, 230, 253, 0.45);
   --xmas-ribbon-bg: linear-gradient(135deg, rgba(21, 167, 108, 0.14), rgba(56, 189, 248, 0.14));
   --xmas-ribbon-text: #e0f2fe;
 }
@@ -35,6 +36,7 @@ html[data-season="christmas"][data-theme="light"] {
   --xmas-backdrop-grad: radial-gradient(ellipse 85% 42% at 50% -6%, rgba(56, 189, 248, 0.18) 0%, rgba(21, 167, 108, 0.06) 45%, transparent 78%);
   --xmas-icicle-fill: rgba(14, 165, 233, 0.16);
   --xmas-icicle-stroke: rgba(2, 132, 199, 0.36);
+  --xmas-fur-stroke: rgba(2, 132, 199, 0.35);
   --xmas-ribbon-bg: linear-gradient(135deg, rgba(236, 253, 245, 0.95), rgba(224, 242, 254, 0.95));
   --xmas-ribbon-text: #0c4a6e;
 }
@@ -46,7 +48,7 @@ html[data-season="christmas"] footer {
   z-index: 1;
 }
 
-/* Dedicated ambient winter frost glow (never uses body::before). */
+/* Dedicated ambient winter frost glow (avoids root pseudo-element rules in site-theme.css). */
 .bf-xmas-backdrop {
   position: fixed;
   inset: 0;
@@ -145,6 +147,11 @@ html[data-season="christmas"][data-season-level="rich"] #bf-snow-canvas {
   50% { opacity: 1; transform: scale(1.15); }
 }
 
+@keyframes bfXmasSparkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+}
+
 /* Festive season pill on the /order/ storefront. */
 .bf-xmas-ribbon {
   display: inline-flex;
@@ -185,36 +192,142 @@ html[data-season="christmas"][data-season-level="rich"] #bf-snow-canvas {
   flex-shrink: 0;
 }
 
-/* Rich winter frost treatment on /order/ cards without altering grid tracks or clamps. */
+/* Rich winter frost & portrait decorations on /order/. */
 html[data-season="christmas"][data-season-level="rich"] .agent-hero-card {
   position: relative;
   overflow: hidden;
+  padding-top: 38px;
   background-image: var(--xmas-frost-bg);
   border-color: var(--xmas-ice-border) !important;
   box-shadow: 0 10px 34px var(--xmas-ice-glow) !important;
 }
 
-.bf-xmas-corner {
-  position: absolute;
-  top: 10px;
-  width: 34px;
-  height: 34px;
-  color: var(--xmas-ice);
-  opacity: 0.24;
-  pointer-events: none;
+.bf-xmas-avatar-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  z-index: 2;
 }
 
-.bf-xmas-corner--left { left: 10px; }
-.bf-xmas-corner--right { right: 10px; transform: scaleX(-1); }
-
-html[data-season="christmas"][data-season-level="rich"] .ag-avatar-circle {
+html[data-season="christmas"][data-season-level="rich"] .bf-xmas-avatar-stage .ag-avatar-circle {
+  margin-bottom: 0;
   box-shadow: 0 0 0 2px var(--g), 0 0 0 6px var(--xmas-ice-soft) !important;
 }
 
-html[data-season="christmas"][data-season-level="rich"] .order-explainer > div,
-html[data-season="christmas"][data-season-level="rich"] .checkout-panel {
-  border-color: var(--xmas-ice-border) !important;
+.bf-xmas-santa-hat {
+  position: absolute;
+  top: -24px;
+  right: -12px;
+  width: 60px;
+  height: 52px;
+  transform: rotate(18deg);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+
+.bf-xmas-holly {
+  position: absolute;
+  bottom: -8px;
+  left: -14px;
+  width: 50px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+}
+
+.bf-xmas-avatar-sparkle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 4;
+  animation: bfXmasSparkle 3.2s ease-in-out infinite;
+}
+
+.bf-xmas-avatar-sparkle--tl {
+  top: 6px;
+  left: -14px;
+  color: var(--xmas-ice);
+}
+
+.bf-xmas-avatar-sparkle--br {
+  bottom: 10px;
+  right: -14px;
+  color: #facc15;
+  animation-delay: 1.5s;
+}
+
+/* Corner pine-bough swags + ornaments on agent card, checkout form, and popups. */
+.bf-xmas-swag,
+.bf-xmas-mini-swag {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bf-xmas-swag {
+  width: 82px;
+  height: 74px;
+}
+
+.bf-xmas-swag--left { left: 0; }
+.bf-xmas-swag--right { right: 0; transform: scaleX(-1); }
+
+.bf-xmas-mini-swag {
+  width: 56px;
+  height: 50px;
+  opacity: 0.9;
+}
+
+.bf-xmas-mini-swag--left { left: 0; }
+.bf-xmas-mini-swag--right { right: 0; transform: scaleX(-1); }
+
+/* Top-edge icicle & fairy-light garland inside checkout form and modal popups. */
+.bf-xmas-card-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bf-xmas-card-garland .bf-xmas-icicles {
+  height: 12px;
+}
+
+.bf-xmas-card-garland .bf-xmas-lights {
+  padding: 0 28px;
+}
+
+html[data-season="christmas"][data-season-level="rich"] .checkout-panel,
+html[data-season="christmas"][data-season-level="rich"] .stk-modal-card,
+html[data-season="christmas"][data-season-level="rich"] .result-card {
+  position: relative;
+  overflow: hidden;
+  padding-top: 28px;
   background-image: var(--xmas-frost-bg);
+}
+
+html[data-season="christmas"][data-season-level="rich"] .checkout-panel,
+html[data-season="christmas"][data-season-level="rich"] .order-explainer > div {
+  border-color: var(--xmas-ice-border) !important;
+}
+
+/* Keep card content safely above decorative corner swags. */
+html[data-season="christmas"][data-season-level="rich"] .checkout-panel > :not(.bf-xmas-card-garland):not(.bf-xmas-mini-swag),
+html[data-season="christmas"][data-season-level="rich"] .stk-modal-card > :not(.bf-xmas-card-garland):not(.bf-xmas-mini-swag),
+html[data-season="christmas"][data-season-level="rich"] .result-card > :not(.bf-xmas-card-garland):not(.bf-xmas-mini-swag),
+html[data-season="christmas"][data-season-level="rich"] .agent-hero-card > :not(.bf-xmas-swag) {
+  position: relative;
+  z-index: 2;
 }
 
 html[data-season="christmas"][data-season-level="rich"] .offer-card {
@@ -282,7 +395,8 @@ html[data-season="christmas"] .home-footer {
 
 /* Respect reduced motion preferences cleanly. */
 @media (prefers-reduced-motion: reduce) {
-  .bf-xmas-bulb {
+  .bf-xmas-bulb,
+  .bf-xmas-avatar-sparkle {
     animation: none !important;
     opacity: 0.85;
   }
@@ -291,5 +405,8 @@ html[data-season="christmas"] .home-footer {
 @media (max-width: 480px) {
   .bf-xmas-garland { height: 15px; }
   .bf-xmas-ribbon { font-size: 0.7rem; padding: 5px 12px; }
-  .bf-xmas-corner { width: 26px; height: 26px; }
+  .bf-xmas-swag { width: 62px; height: 56px; }
+  .bf-xmas-mini-swag { width: 46px; height: 42px; }
+  .bf-xmas-santa-hat { width: 52px; height: 45px; top: -20px; right: -10px; }
+  .bf-xmas-holly { width: 44px; height: 35px; bottom: -7px; left: -12px; }
 }
