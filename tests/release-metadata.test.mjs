@@ -8,7 +8,7 @@ test('version.json identifies the verified v48 installer and integrity metadata'
 
   assert.equal(version.versionCode, 48);
   assert.equal(version.versionName, '1.4.8');
-  assert.equal(version.apkUrl, 'https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v48/BingwaFlash_v1.4.8.apk?build=1071f91d58b4f38d');
-  assert.equal(version.apkSha256, '1071f91d58b4f38d3430a8cb43647d654d8e51a27e4c29724f4f10ed3ac2f41d');
+  assert.equal(version.apkUrl, 'https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v48/BingwaFlash_v1.4.8.apk?build=45769b58ec8fd11b');
+  assert.equal(version.apkSha256, '45769b58ec8fd11b40e78dbda3774834dea17c83ca14783e46818421383726fd');
   assert.equal(version.apkSizeBytes, 11647279);
 });

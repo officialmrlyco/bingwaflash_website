@@ -359,7 +359,7 @@ Read the parent workspace AGENTS.md first. This repository is the public source 
 
 ## Release v1.4.8 metadata (2026-12-13)
 
-- Keep `version.json` aligned to the verified v48 asset: `11,647,279` bytes (`11.1 MB`), SHA-256 `1071f91d58b4f38d3430a8cb43647d654d8e51a27e4c29724f4f10ed3ac2f41d`, and URL query `?build=1071f91d58b4f38d` for cache refresh.
+- Keep `version.json` aligned to the verified v48 asset: `11,647,279` bytes (`11.1 MB`), SHA-256 `45769b58ec8fd11b40e78dbda3774834dea17c83ca14783e46818421383726fd`, and URL query `?build=45769b58ec8fd11b` for cache refresh.
 - Set `versionCode` `48`, `versionName` `1.4.8`.
 - `tests/release-metadata.test.mjs` verifies the JSON shape and exact v48 metadata.
 - Homepage `#latest-update` highlights Liquid Glass UI & Studio (frosted glass cards, traveling lens tabs, smoky spectrum wave, Classic/Premium tiers), redesigned per-offer Statistics screen, faster/more reliable USSD execution (eliminated post-recording PENDING delay, `CLEANUP_PENDING` & timeout ping-pong fixes, orphaned `inFlightTxId` fix), paginated Client Management, and improved SiteLink delivery reliability.
