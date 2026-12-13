@@ -4,5 +4,5 @@
   "apkUrl": "https://github.com/officialmrlyco/BingwaFlashApp/releases/download/v48/BingwaFlash_v1.4.8.apk?build=1071f91d58b4f38d",
   "apkSha256": "1071f91d58b4f38d3430a8cb43647d654d8e51a27e4c29724f4f10ed3ac2f41d",
   "apkSizeBytes": 11647279,
-  "notes": "Liquid Glass UI & Studio with frosted glass cards, traveling lens tabs, smoky spectrum wave, and Classic/Premium tiers; redesigned per-offer Statistics screen; faster USSD execution (eliminated post-recording PENDING delay, CLEANUP_PENDING deadlock, timeout ping-pong, and orphaned inFlightTxId fixes); paginated Client Management; and improved SiteLink delivery reliability."
+  "notes": "New Liquid Glass design & Studio with Classic/Premium styles, redesigned Statistics screen with per-offer charts and comparisons, faster USSD dialing with fewer queue pauses, faster client list loading, and smoother web order delivery."
 }
