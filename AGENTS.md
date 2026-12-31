@@ -363,3 +363,10 @@ Read the parent workspace AGENTS.md first. This repository is the public source 
 - Set `versionCode` `48`, `versionName` `1.4.8`.
 - `tests/release-metadata.test.mjs` verifies the JSON shape and exact v48 metadata.
 - Homepage `#latest-update` highlights Liquid Glass UI & Studio (frosted glass cards, traveling lens tabs, smoky spectrum wave, Classic/Premium tiers), redesigned per-offer Statistics screen, faster/more reliable USSD execution (eliminated post-recording PENDING delay, `CLEANUP_PENDING` & timeout ping-pong fixes, orphaned `inFlightTxId` fix), paginated Client Management, and improved SiteLink delivery reliability.
+
+## Release v1.4.9 metadata (2027-01-01)
+
+- Keep `version.json` aligned to the verified v49 asset: `11,785,262` bytes (`11.2 MB`), SHA-256 `48aedd27b927872176f3c0b8263af7d5bb8c08d8efc4bd21242be3decfd4add5`, and URL query `?build=48aedd27b9278721` for cache refresh.
+- Set `versionCode` `49`, `versionName` `1.4.9`.
+- `tests/release-metadata.test.mjs` verifies the JSON shape and exact v49 metadata.
+- Homepage `#latest-update` highlights plain-language v1.4.9 improvements: smarter Bridge auto-retries & delivery, better USSD menu & M-PESA SMS detection, Portal commission & token checkout polish, and automation & Liquid Glass refinements.
