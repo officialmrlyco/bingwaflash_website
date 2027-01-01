@@ -37,6 +37,14 @@
     });
   }
 
+  // Keep copyright notices on the current calendar year without manual annual edits.
+  function syncCopyrightYear() {
+    var currentYear = String(new Date().getFullYear());
+    document.querySelectorAll("[data-copyright-year]").forEach(function (el) {
+      el.textContent = currentYear;
+    });
+  }
+
   window.toggleTheme = function () {
     var current = root.getAttribute("data-theme") || "dark";
     var next = current === "dark" ? "light" : "dark";
@@ -69,12 +77,15 @@
   // Initial sync
   var initial = getTheme();
   applyTheme(initial);
+  syncCopyrightYear();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       syncUI(getTheme());
+      syncCopyrightYear();
     });
   } else {
     syncUI(initial);
+    syncCopyrightYear();
   }
 })();

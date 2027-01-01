@@ -1,3 +1,9 @@
+## Copyright year 2027 + dynamic auto-sync (2027-01-01)
+
+- Replaced hardcoded footer copyright years (`2026`) with `<span data-copyright-year>2027</span>` across `index.html`, `auth.html`, `clients/index.html`, `download/index.html`, `downloads/index.html`, `order/index.html`, `privacy.html`, `terms.html`, `rechargescanner/index.html`, and `rechargescanner/privacy/index.html`.
+- Added `syncCopyrightYear()` in `site-theme.js` (cache-busted at `?v=20270101`, including `404.html`) so every `[data-copyright-year]` element automatically syncs to `new Date().getFullYear()` on initial load and `DOMContentLoaded`.
+- Preserved legal revision/effective dates (`Last updated December 2, 2026`, `Effective August 25, 2026`) and `christmas-theme.*` `?v=20261208-xmas2` asset tags unchanged.
+
 ## Christmas & Winter Ice seasonal theme (2026-12-08)
 
 - Added opt-in seasonal Christmas & Winter Ice styling (`christmas-theme.css` + `christmas-theme.js`, cache-busted at `?v=20261208-xmas2`) across `index.html`, `order/index.html`, `clients/index.html`, `privacy.html`, `terms.html`, and `auth.html`, with `rechargescanner/` and legacy noindex `/download/` + `/downloads/` stubs excluded.
